@@ -43,7 +43,11 @@ position that contradicted the hypothesis.
 The MATLAB animation `results/bombet-temper-one.gif` replays only the verified
 surviving state and letter trace; it does not rerun or rescore the search.
 `results/bombet-enigma-i.gif` presents the same verified trace on an Enigma I
-machine-face drawing.
+machine-face drawing. Both animations display the measured total search time,
+hypothesis count, and sole-survivor count; they do not invent per-frame timing.
+The Enigma I animation begins with a deterministic ledger-count replay before
+revealing the survivor and running the verified machine trace. The count-up is
+an ordered visual replay; `0.769 s` is the separately measured total.
 
 ## Artifact hashes
 

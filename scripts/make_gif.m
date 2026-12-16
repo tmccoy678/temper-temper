@@ -32,6 +32,8 @@ plainText = text(ax, 0.06, 0.37, '', 'Color',ink, ...
     'FontName','Menlo', 'FontSize',15, 'Interpreter','none');
 stepText = text(ax, 0.06, 0.24, '', 'Color',gold, ...
     'FontName','Menlo', 'FontSize',13);
+timeText = text(ax, 0.06, 0.18, sprintf('SEARCH %.3f s · 105,456 → 1', ...
+    summary.elapsedSeconds), 'Color',blue, 'FontName','Menlo', 'FontSize',12); %#ok<NASGU>
 text(ax, 0.06, 0.10, 'temper, temper · less than epoch-making', ...
     'Color',muted, 'FontName','Menlo', 'FontSize',13);
 
@@ -59,7 +61,11 @@ for fi = 1:numel(frameIndices)
         stepText.String = sprintf('%02d/%02d   %s → %s%s', k, numel(plaintext), ...
             trace(k).input, trace(k).output, movement);
         delay = 0.10;
-        if k == numel(plaintext), delay = 1.8; end
+        if k == numel(plaintext)
+            stepText.String = sprintf('%02d/%02d   %s → %s · RETURN COMPLETE', ...
+                k, numel(plaintext), trace(k).input, trace(k).output);
+            delay = 1.8;
+        end
     end
 
     drawnow;

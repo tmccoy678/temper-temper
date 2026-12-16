@@ -34,13 +34,14 @@ text(ax, 0.50, 0.955, 'ENIGMA I', 'HorizontalAlignment','center', ...
 windowX = [0.39 0.50 0.61];
 rotorLabels = {'II','III','I'};
 windowText = gobjects(1,3);
+rotorNameText = gobjects(1,3);
 for j = 1:3
     rectangle(ax, 'Position',[windowX(j)-0.042 0.82 0.084 0.075], ...
         'Curvature',0.10, 'FaceColor',[0.035 0.035 0.03], ...
         'EdgeColor',[0.62 0.58 0.45], 'LineWidth',2);
-    text(ax, windowX(j), 0.905, rotorLabels{j}, 'HorizontalAlignment','center', ...
+    rotorNameText(j) = text(ax, windowX(j), 0.905, '?', 'HorizontalAlignment','center', ...
         'Color',[0.66 0.64 0.56], 'FontName','Menlo', 'FontSize',10);
-    windowText(j) = text(ax, windowX(j), 0.856, survivor.start(j), ...
+    windowText(j) = text(ax, windowX(j), 0.856, '?', ...
         'HorizontalAlignment','center', 'VerticalAlignment','middle', ...
         'Color',cream, 'FontName','Menlo', 'FontSize',24, 'FontWeight','bold');
 end
@@ -92,13 +93,49 @@ for c = 1:13
         'FaceColor',[0.025 0.025 0.022], 'EdgeColor',[0.46 0.44 0.38]);
 end
 
-ledgerText = text(ax, 0.50, 0.065, '', 'HorizontalAlignment','center', ...
-    'Color',ledger, 'FontName','Menlo', 'FontSize',11, 'Interpreter','none');
+progressText = text(ax, 0.50, 0.085, '', 'HorizontalAlignment','center', ...
+    'Color',cream, 'FontName','Menlo', 'FontSize',9, 'Interpreter','none');
+ledgerText = text(ax, 0.50, 0.060, '', 'HorizontalAlignment','center', ...
+    'Color',ledger, 'FontName','Menlo', 'FontSize',9, 'Interpreter','none');
+timeText = text(ax, 0.50, 0.038, sprintf( ...
+    'MEASURED SEARCH %.3f s · FINAL 105,456 → 1', ...
+    summary.elapsedSeconds), 'HorizontalAlignment','center', ...
+    'Color',[0.63 0.62 0.55], 'FontName','Menlo', 'FontSize',8); %#ok<NASGU>
+
+% Modern audit-band replay of the deterministic ledger. This is not a
+% per-hypothesis wall-clock trace; the measured total is displayed separately.
+searchSamples = unique(round(linspace(0, summary.hypothesisCount, 14)));
+for si = 1:numel(searchSamples)
+    tested = searchSamples(si);
+    progressText.String = 'DETERMINISTIC HYPOTHESIS LEDGER REPLAY';
+    if tested < summary.hypothesisCount
+        ledgerText.String = sprintf('BOMBET TESTS %06d / %06d', ...
+            tested, summary.hypothesisCount);
+        delay = 0.08;
+    else
+        ledgerText.String = sprintf('BOMBET TESTS %06d / %06d · ONE SURVIVOR', ...
+            tested, summary.hypothesisCount);
+        delay = 0.55;
+    end
+    drawnow;
+    rgb = print(fig, '-RGBImage', '-r105');
+    [indexed, map] = rgb2ind(rgb, 256);
+    if si == 1
+        imwrite(indexed, map, out, 'gif', 'LoopCount', inf, 'DelayTime', delay);
+    else
+        imwrite(indexed, map, out, 'gif', 'WriteMode','append', 'DelayTime',delay);
+    end
+end
+
+for j = 1:3
+    rotorNameText(j).String = rotorLabels{j};
+    windowText(j).String = survivor.start(j);
+end
 
 for k = 0:numel(plaintext)
     if k == 0
-        for j = 1:3, windowText(j).String = survivor.start(j); end
-        ledgerText.String = 'BOMBET · 105,456 HYPOTHESES · ONE SURVIVOR · READY';
+        progressText.String = repmat('·', 1, numel(plaintext));
+        ledgerText.String = 'BOMBET ENTERS THE SURVIVING MACHINE STATE';
         delay = 0.9;
     else
         inputLetter = packet.ciphertext(k);
@@ -108,6 +145,7 @@ for k = 0:numel(plaintext)
         pressedKey.FaceColor = [0.30 0.25 0.15];
         litLamp.FaceColor = amber;
         for j = 1:3, windowText(j).String = trace(k).stateAfter(j); end
+        progressText.String = [plaintext(1:k) repmat('·', 1, numel(plaintext)-k)];
         if trace(k).moved(1)
             event = 'DOUBLE-STEP';
         elseif trace(k).moved(2)
@@ -118,19 +156,22 @@ for k = 0:numel(plaintext)
         ledgerText.String = sprintf('%02d/44  KEY %s  →  LAMP %s  ·  %s', ...
             k, inputLetter, outputLetter, event);
         delay = 0.12;
-        if k == numel(plaintext), delay = 2.0; end
+        if k == numel(plaintext)
+            ledgerText.String = sprintf('%02d/44  KEY %s  →  LAMP %s  ·  RETURN COMPLETE', ...
+                k, inputLetter, outputLetter);
+            delay = 2.0;
+        end
     end
 
     drawnow;
     rgb = print(fig, '-RGBImage', '-r105');
     [indexed, map] = rgb2ind(rgb, 256);
-    if k == 0
-        imwrite(indexed, map, out, 'gif', 'LoopCount', inf, 'DelayTime', delay);
-    else
-        imwrite(indexed, map, out, 'gif', 'WriteMode','append', 'DelayTime',delay);
+    imwrite(indexed, map, out, 'gif', 'WriteMode','append', 'DelayTime',delay);
+    if k > 0
         pressedKey.FaceColor = keyFace;
         litLamp.FaceColor = dimLamp;
     end
 end
 close(fig);
-fprintf('Bombet Enigma I GIF: %s (%d frames)\n', out, numel(plaintext)+1);
+fprintf('Bombet Enigma I GIF: %s (%d frames)\n', out, ...
+    numel(searchSamples) + numel(plaintext) + 1);
