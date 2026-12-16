@@ -1,4 +1,6 @@
-# temper-temper
+# Temper, temper
+
+![Bombet replaying Temper One on an Enigma I machine face](results/bombet-enigma-i.gif)
 
 An exact MATLAB reconstruction of the three-rotor Army/Air Force Enigma I,
 with a small contradiction-led solver named **Bombet**.
@@ -12,6 +14,23 @@ with a small contradiction-led solver named **Bombet**.
 > Know exactly how narrow the pulses are.
 >
 > When it works impeccably, call it less than epoch-making.
+
+## Enigma I
+
+Enigma I was the German Army and Air Force member of a larger Enigma machine
+family. In use, current passed through a plugboard, three selected wired rotors,
+a reflector, and back through the rotors and plugboard; a lamp displayed the
+result. The right rotor advanced before every letter, notch-driven turnover
+moved the neighboring rotor, and the middle rotor could double-step. Because
+the reflector returned the signal through the inverse path, the same fully
+specified settings enciphered and deciphered a message. The recipient therefore
+needed the sender's rotor order, ring settings, initial display, reflector, and
+plugboard connections (National Security Agency, n.d.; Rejewski, 1980).
+
+Temper One deliberately freezes a smaller declared space: rotors I–III only,
+reflector B, rings `AAA`, and no plugboard. That is the experiment's first
+complete body, not a claim that every historical Enigma I key used those
+restrictions.
 
 ## Temper One
 
@@ -64,7 +83,7 @@ Public artifacts:
 - `challenges/temper-one.json` — challenge and admitted information;
 - `results/temper-one-ledger.csv` — all 105,456 hypotheses and first mismatch;
 - `results/temper-one-summary.json` — survivors and exact return;
-- `results/temper-one-trace.csv` — letter-by-letter surviving machine trace.
+- `results/temper-one-trace.csv` — letter-by-letter surviving machine trace;
 - `results/bombet-temper-one.gif` — MATLAB animation of the verified survivor.
 - `results/bombet-enigma-i.gif` — Enigma I machine-face replay with rotor
   windows, German lampboard/keyboard, and unpatched plugboard.
@@ -100,16 +119,65 @@ Rejewski, Jerzy Różycki, and Henryk Zygalski before the later British work of
 Alan Turing and colleagues. The research protocol and source notes are in
 `docs/`.
 
-Primary references:
+## Why “Temper, temper”
 
-- Rejewski, M. (1980). *An application of the theory of permutations in
-  breaking the Enigma cipher*. https://doi.org/10.4064/am-16-4-543-559
-- Turing, A. M. (1940/1996). *Mathematical theory of ENIGMA machine*
-  (*Prof's Book*). https://www.turing.org.uk/sources/mathenigma.html
-- Turing, A. M. (1937). *On computable numbers, with an application to the
-  Entscheidungsproblem*. https://doi.org/10.1112/plms/s2-42.1.230
-- Turing, A. M. (1946). *Proposed electronic calculator*.
-  https://turingarchive.kings.cam.ac.uk/unpublished-manuscripts-and-drafts-amtc/amt-c-32
+![USS Wisconsin firing a three-gun salvo during bombardment duty off Korea, 30 January 1952](docs/assets/uss-wisconsin-korea-80-G-K-12103.jpg)
+
+*USS Wisconsin* (BB-64) fires a three-gun salvo from her forward 16-inch/50
+turret during bombardment duty off Korea, 30 January 1952. Official U.S. Navy
+photograph `80-G-K-12103`, now in the National Archives.
+
+The repository takes its name from a Korean War story preserved by the Hampton
+Roads Naval Museum. On 15 March 1952, shore-battery fire struck *Wisconsin* and
+slightly injured three sailors. Thirteen minutes later the battleship answered
+the battery with a full broadside. The museum's authorized *Daybook* account
+says USS *Duncan* signaled: “Temper, Temper Wisconsin” (Calhoun, 2002,
+p. 16).
+
+The museum dates the engagement to 15 March; the Navy's operation chronology
+files the *Wisconsin*–*Duncan* engagement under 16 March. The chronology records
+four shore-battery salvos, one direct hit, negligible material damage, three
+injuries, and two direct hits in counterfire; it does not record the signal
+itself (Naval History and Heritage Command, 2014). Later popular retellings often
+name USS *Buck* instead. We preserve the museum account, the one-day record
+difference, and the ship-attribution uncertainty together.
+
+For this laboratory, **Temper, temper** means power held inside an exact
+machine: full appetite, faithful state, measured return.
+
+## References
+
+Calhoun, G. (2002). Freedom fighter: Wisky is awakened to fight the Communists
+in Korea. *The Daybook, 7*(4), 6–9, 14–16.
+https://web.archive.org/web/20211214230249/https://www.history.navy.mil/content/dam/museums/hrnm/Education/Daybook-PDFs/vol7-issue4.pdf
+
+National Security Agency. (n.d.). *German cipher machines of World War II*.
+https://www.nsa.gov/portals/75/documents/about/cryptologic-heritage/historical-figures-publications/publications/wwii/german_cipher.pdf
+
+Naval History and Heritage Command. (1952). *USS Wisconsin (BB-64) fires a
+three-gun salvo from her forward 16/50 gun turret during bombardment duty off
+Korea* [Photograph 80-G-K-12103]. National Archives.
+https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/images/k12000/k12103c.htm
+
+Naval History and Heritage Command. (2014). *Korean War: Chronology of U.S.
+Pacific Fleet operations, January–April 1952*.
+https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/k/korean-war-chronology/january-april-1952.html
+
+Rejewski, M. (1980). An application of the theory of permutations in breaking
+the Enigma cipher. *Applicationes Mathematicae, 16*(4), 543–559.
+https://doi.org/10.4064/am-16-4-543-559
+
+Turing, A. M. (1937). On computable numbers, with an application to the
+Entscheidungsproblem. *Proceedings of the London Mathematical Society,
+s2-42*(1), 230–265. https://doi.org/10.1112/plms/s2-42.1.230
+
+Turing, A. M. (1940/1996). *Mathematical theory of ENIGMA machine* [Declassified
+typescript; commonly called the *Prof's Book*]. The National Archives / National
+Security Agency. https://www.turing.org.uk/sources/mathenigma.html
+
+Turing, A. M. (1946). *Proposed electronic calculator* [Typescript report,
+AMT/C/32]. National Physical Laboratory / Turing Digital Archive.
+https://turingarchive.kings.cam.ac.uk/unpublished-manuscripts-and-drafts-amtc/amt-c-32
 
 ## Authors
 
