@@ -40,6 +40,9 @@ The complete ledger contains one header and 105,456 hypothesis rows. A zero
 `firstMismatch` marks the sole survivor; all other rows record the first crib
 position that contradicted the hypothesis.
 
+The MATLAB animation `results/bombet-temper-one.gif` replays only the verified
+surviving state and letter trace; it does not rerun or rescore the search.
+
 ## Artifact hashes
 
 Hashes are recorded in `MANIFEST.sha256` after the public verifier passes.

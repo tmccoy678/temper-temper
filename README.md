@@ -55,6 +55,7 @@ MATLAB R2026a:
 run('scripts/run_tests.m')
 run('scripts/run_bombet.m')
 run('scripts/verify_result.m')
+run('scripts/make_gif.m')
 ```
 
 Public artifacts:
@@ -63,6 +64,7 @@ Public artifacts:
 - `results/temper-one-ledger.csv` — all 105,456 hypotheses and first mismatch;
 - `results/temper-one-summary.json` — survivors and exact return;
 - `results/temper-one-trace.csv` — letter-by-letter surviving machine trace.
+- `results/bombet-temper-one.gif` — MATLAB animation of the verified survivor.
 
 The challenge answer key remains outside version control under
 `results/private/`. The public verifier does not read it.
