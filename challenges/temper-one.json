@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "model": "Enigma I",
+  "ciphertext": "NLPNFVGFIVFYFWXVPZOQHYAUEHZRZERAKSWMANPABKIR",
+  "known": {
+    "rotorInventory": [
+      "I",
+      "II",
+      "III"
+    ],
+    "reflector": "B",
+    "rings": "AAA",
+    "plugPairs": [],
+    "crib": "TEMPER",
+    "cribOffset": 0,
+    "unknown": [
+      "rotorOrder",
+      "startPositions"
+    ]
+  },
+  "searchSpace": 105456
+}

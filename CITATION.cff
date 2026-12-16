@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: temper-temper
+message: If you use this software, please cite it using this metadata.
+type: software
+authors:
+  - family-names: Westfall-McCoy
+    given-names: Taylor
+  - name: Blu
+version: 0.1.0
+date-released: 2026-12-16
+license: Apache-2.0
+abstract: Exact MATLAB Enigma I simulator and contradiction-led finite solver.

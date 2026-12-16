@@ -1,0 +1,28 @@
+{
+  "model": "Enigma I",
+  "rings": "AAA",
+  "plugPairs": [],
+  "crib": "TEMPER",
+  "cribOffset": 0,
+  "hypothesisCount": 105456,
+  "survivors": [
+    {
+      "hypothesis": 36135,
+      "rotorOrder": [
+        2,
+        3,
+        1
+      ],
+      "rotorNames": [
+        "II",
+        "III",
+        "I"
+      ],
+      "start": "BLU",
+      "plaintext": "TEMPERTEMPERKNOWEXACTLYHOWNARROWTHEPULSESARE",
+      "reencryption": "NLPNFVGFIVFYFWXVPZOQHYAUEHZRZERAKSWMANPABKIR"
+    }
+  ],
+  "survivorCount": 1,
+  "elapsedSeconds": 0.76862583333333334
+}
