@@ -14,3 +14,8 @@ into a solitary-genius account.
 Primary-source protocol and bibliography descend from the local Turing Day
 night-zero shelf. Archive scans with reproduction restrictions are linked or
 cited, not copied into this repository.
+
+The rendered machine face follows the recognizable Enigma I control grammar:
+three left-to-right rotor windows, German QWERTZ lampboard and keyboard rows,
+and a plugboard panel. It is an explanatory MATLAB drawing, not a claim of
+photogrammetric reconstruction or original manufacturing dimensions.

@@ -56,6 +56,7 @@ run('scripts/run_tests.m')
 run('scripts/run_bombet.m')
 run('scripts/verify_result.m')
 run('scripts/make_gif.m')
+run('scripts/make_enigma_ui_gif.m')
 ```
 
 Public artifacts:
@@ -65,6 +66,8 @@ Public artifacts:
 - `results/temper-one-summary.json` — survivors and exact return;
 - `results/temper-one-trace.csv` — letter-by-letter surviving machine trace.
 - `results/bombet-temper-one.gif` — MATLAB animation of the verified survivor.
+- `results/bombet-enigma-i.gif` — Enigma I machine-face replay with rotor
+  windows, German lampboard/keyboard, and unpatched plugboard.
 
 The challenge answer key remains outside version control under
 `results/private/`. The public verifier does not read it.

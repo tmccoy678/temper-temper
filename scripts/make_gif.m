@@ -49,8 +49,10 @@ for fi = 1:numel(frameIndices)
         rotorText.String = sprintf('II – III – I     %s', trace(k).stateAfter);
         cipherText.String = packet.ciphertext;
         plainText.String = shown;
-        if any(trace(k).moved(1:2))
-            movement = ' · DOUBLE-STEP / TURNOVER';
+        if trace(k).moved(1)
+            movement = ' · DOUBLE-STEP';
+        elseif trace(k).moved(2)
+            movement = ' · TURNOVER';
         else
             movement = '';
         end

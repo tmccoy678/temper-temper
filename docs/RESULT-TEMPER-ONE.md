@@ -42,6 +42,8 @@ position that contradicted the hypothesis.
 
 The MATLAB animation `results/bombet-temper-one.gif` replays only the verified
 surviving state and letter trace; it does not rerun or rescore the search.
+`results/bombet-enigma-i.gif` presents the same verified trace on an Enigma I
+machine-face drawing.
 
 ## Artifact hashes
 
